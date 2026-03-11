@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Engineering Department | All Department Syllabus</title>
+
+<style>
+
+/* BODY */
+
+body{
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,#020617,#0f172a,#020617);
+color:white;
+margin:0;
+}
+
+/* HEADER */
+
+.header{
+text-align:center;
+padding:25px;
+font-size:34px;
+font-weight:bold;
+background:linear-gradient(90deg,#020617,#0f172a,#020617);
+color:#00ffff;
+box-shadow:0 0 20px #00ffff;
+letter-spacing:2px;
+}
+
+/* CONTAINER */
+
+.step-container{
+text-align:center;
+padding:30px;
+}
+
+/* BUTTON */
+
+.btn{
+padding:14px 22px;
+margin:10px;
+border:none;
+border-radius:10px;
+background:linear-gradient(45deg,#0ea5e9,#00ffff);
+color:black;
+cursor:pointer;
+font-size:16px;
+font-weight:bold;
+transition:0.3s;
+box-shadow:0 0 10px #00ffff;
+}
+
+.btn:hover{
+transform:scale(1.08);
+box-shadow:0 0 20px #00ffff;
+}
+
+/* BACK BUTTON */
+
+.back-btn{
+background:linear-gradient(45deg,#ef4444,#f97316);
+color:white;
+box-shadow:0 0 10px red;
+}
+
+/* SECTION */
+
+.section{
+display:none;
+}
+
+/* CARD */
+
+.card{
+background:linear-gradient(135deg,#1e293b,#0f172a);
+padding:25px;
+border-radius:12px;
+margin-top:20px;
+box-shadow:0 0 15px #00ffff;
+}
+
+/* TABLE */
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:15px;
+}
+
+th,td{
+padding:14px;
+border:1px solid #00ffff;
+}
+
+th{
+background:#020617;
+color:#00ffff;
+}
+
+tr:hover{
+background:#0ea5e9;
+color:black;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+Engineering Department Syllabus
+</div>
+
+
+<!-- STEP 1 BRANCH -->
+
+<div id="branchSection" class="step-container">
+
+<h2>Select Branch</h2>
+
+<button class="btn" onclick="selectBranch('cse')">Computer Science Engineering</button>
+
+<button class="btn" onclick="selectBranch('it')">Information Technology</button>
+
+<button class="btn" onclick="selectBranch('ai')">Artificial Intelligence</button>
+
+<button class="btn" onclick="selectBranch('etc')">Electronics & Telecommunication</button>
+
+<button class="btn" onclick="selectBranch('mech')">Mechanical Engineering</button>
+
+<button class="btn" onclick="selectBranch('civil')">Civil Engineering</button>
+
+<button class="btn" onclick="selectBranch('ee')">Electrical Engineering</button>
+
+</div>
+
+
+<!-- STEP 2 YEAR -->
+
+<div id="yearSection" class="step-container section">
+
+<h2>Select Year</h2>
+
+<button class="btn" onclick="selectYear(1)">First Year</button>
+
+<button class="btn" onclick="selectYear(2)">Second Year</button>
+
+<button class="btn" onclick="selectYear(3)">Third Year</button>
+
+<button class="btn" onclick="selectYear(4)">Fourth Year</button>
+
+<br><br>
+
+<button class="btn back-btn" onclick="goBack('branchSection')">Back</button>
+
+</div>
+
+
+<!-- STEP 3 SEMESTER -->
+
+<div id="semesterSection" class="step-container section">
+
+<h2>Select Semester</h2>
+
+<div id="semesterButtons"></div>
+
+<br>
+
+<button class="btn back-btn" onclick="goBack('yearSection')">Back</button>
+
+</div>
+
+
+<!-- STEP 4 SUBJECT -->
+
+<div id="subjectSection" class="step-container section">
+
+<h2 id="title"></h2>
+
+<div class="card">
+
+<table>
+
+<thead>
+<tr>
+<th>No</th>
+<th>Subject Name</th>
+</tr>
+</thead>
+
+<tbody id="subjectTable"></tbody>
+
+</table>
+
+</div>
+
+<br>
+
+<button class="btn back-btn" onclick="goBack('semesterSection')">Back</button>
+
+</div>
+
+
+<script>
+
+let selectedBranch=""
+let selectedYear=""
+
+/* BRANCH NAMES */
+
+const branchNames={
+cse:"Computer Science Engineering",
+it:"Information Technology",
+ai:"Artificial Intelligence",
+etc:"Electronics & Telecommunication",
+mech:"Mechanical Engineering",
+civil:"Civil Engineering",
+ee:"Electrical Engineering"
+}
+
+
+/* SYLLABUS */
+
+const syllabus={
+
+cse:{
+1:{
+1:["Engineering Mathematics I","Engineering Physics","	Computer Programming","Mechnical Engineering"],
+2:["Engineering Mathematics II","Engineering Electrical","Engineeringn Chemistry", "Engineering Graphics"]
+},
+2:{
+1:["Analog AND Digital Electronics" , "Data Structure,Discrete Structure And Graph Theory","Object Oriented Programming","Mathematical Engineering 3"],
+2:["Artificial Intelligence", "Data Communication And NetWorking", "Microprocessor Assembly languages Programming"," Operating System,Theory of computation","Environmental Studies"]
+},
+3:{
+1:["Compiler Design","Computer Architechture AndOrganization","DatabaseManagement System","Optional Elctive","Optional Elctive"],
+2:["Design And Analysis of Algorithms","Software Engineering",	"Security Policy And Governace","Open Elective,Professional elctive"]
+},
+4:{
+1:["Computer Graphics", "Cloud Compting", "Social Sciences And Engineering Economics", "Professional Elective-3", "Professional Elective-4"],
+2:["Object Oriented Analysis And Design", "Professional Athics And Management", "Professional Elective-5", "Professional Elective-6"]
+}
+},
+
+it:{
+1:{
+1:["Engineering Mathematics I","Engineering Physics","Computer Programming","Engineering Mechanics"],
+2:["Engineering Mathematics II","Engineering Chemistry","Engineering Graphics","Basic Electrical Engineering"]
+},
+2:{
+1:["Discrete Structures","Engineering Mathematics III","Object Oriented Programming","Digital Electronics","Assembly Language"],
+2:["Operating System","Computer Organization","Networking","Data Structures","Engineering Economics","Environmental Studies"]
+},
+3:{
+1:["Database Management System","Software Engineering","Theory of Computation","Professional Elective","Open Elective"],
+2:["Compiler Design","Design and Analysis of Algorithms","Professional Elective","Open Elective"]
+},
+4:{
+1:["Cloud Computing","Embedded Systems","Mobile Computing","Professional Elective III","Professional Elective IV"],
+2:["Data Mining","Wireless Communication","Network Security","Web Technology","Software Engineering"]
+}
+},
+
+
+ai: {
+
+1:{
+1:[
+"Engineering Mathematics I",
+"Engineering Physics",
+"Computer Programming",
+"Mechnical Engineering"
+],
+2:[
+"Engineering Mathematics II",
+"Engineering Chemistry",
+"Engineering Graphics",
+"Engineering Electrical"
+]
+},
+
+2:{
+1:[
+"Engineering Mathematical 3",
+"Discrete Struture",
+"Analog And Digital Electronics",
+"Object Oriented Programming ",
+"Discrete Structure And Graph Theory"
+],
+2:[
+"Artificial Intelligence",
+"Statistical Methods",
+"Computer Architecture and operating system",
+"Microcontroller sensors and Actuators",
+"Theory of computation"
+]
+},
+
+3:{
+1:[
+"Data science",
+"machine learning technique",
+"computer networking",
+"open elective",
+"professional elctive"
+],
+2:[
+"Data analytics",
+"Artificial neural network and fuzzy logic",
+"Data base management system for data science",
+"Ethics in data scinece",
+"Professional elcetive",
+"virtual and augmented reality",
+"open elective"
+]
+},
+
+4:{
+1:[
+"big data analytics and hadoop",
+"blockchain with ai",
+"beep learning",
+"data mining",
+"embedded systems",
+"social science and engineering economics"
+],
+2:[
+"cognitive technology",
+"data modelling and visualization",
+"ethics in data scince",
+"wirelss sensor network",
+"virtual and augmented reality"
+]
+}
+
+},
+
+
+etc: {
+
+1:{
+1:[
+"Engineering Mathematics I",
+"Engineering Physics",
+"Computer Programming",
+"Mechnical Engineering"
+],
+2:[
+"Engineering Mathematics II",
+"Engineering Chemistry",
+"Engineering Graphics",
+"Engineering Electrical"
+]
+},
+
+2:{
+1:[
+"Digital System Design",
+ "Elctromagnetic Waves", 
+ "Electonic Devices And Circuits",
+ "Engineering Mathematical 3",
+  "object Oriented PRogramming"
+],
+2:[
+"Network Theory",
+ "Signal And Systems",
+"values and Ethics", 
+"Environmental Studies"
+]
+},
+
+3:{
+1:[
+"Microcontroller",
+"Control System",
+ "Digital Signal PRocessing",
+"Optional Elective"
+],
+2:[
+"Communication Network",
+" Computer Architecture ",
+"Economics of Engineers",
+" Optinal Elective",
+ "rofessional Elective"
+]
+},
+
+4:{
+1:[
+"Cryptography And Network Security",
+"Digital Image And Video Progcessing",
+ "Project Management And Entrepreneurship",
+"Professional Elective-3",
+" Professional Elective-4"
+],
+2:[
+"Cryptography And Network Security",
+" Embedded System",
+" Professional Elective 5",
+"Phofessional Elective 6"
+]
+}
+
+},
+
+
+mech: {
+
+1:{
+1:[
+"Engineering Mathematics I",
+"Engineering Physics",
+"Computer Programming",
+"Mechnical Engineering"
+],
+2:[
+"Engineering Mathematics II",
+"Engineering Chemistry",
+"Engineering Graphics",
+"Engineering Electrical"
+]
+},
+
+2:{
+1:[
+"Engineering Themo Dynamics",
+"Fluid Mechanical",
+"Manufacturing Process",
+"Mechanical of Manerials",
+"Mathematical Engineering 3"
+],
+2:[
+"Besic Of Electical Drives And Control",
+ "Materical Science",
+"Hydraulic And Pneumatic System",
+ "Manufacturing Technology",
+" Energy Conversion 1",
+ "Environmental Studies"
+]
+},
+
+3:{
+1:[
+"Heat Transfer",
+"Mesurement System",
+" Methology & Quality Ccontrol",
+ "Kinematics of machines",
+"Kinematics of machines"
+],
+2:[
+"control system engineeing",
+" dynamics if machines",
+"design of machine elective",
+"optinal elective",
+" rofessional eclctive"
+]
+},
+
+4:{
+1:[
+"Energy conversion 2",
+"Industrial Management And Costing",
+"Mechatronics",
+ "Productivity Techniques",
+ "Professional Elective"
+],
+2:[
+"automobile enginnering",
+" internal combustion engines",
+" operational research techniques",
+"refrigeration and air conditioning"
+]
+}
+
+},
+
+
+civil: {
+
+1:{
+1:[
+"Engineering Mathematics I",
+"Engineering Physics",
+"Computer Programming",
+"Mechnical Engineering"
+],
+2:[
+"Engineering Mathematics II",
+"Engineering Chemistry",
+"Engineering Graphics",
+"Engineering Electrical"
+]
+},
+
+2:{
+1:[
+"Building Construction And Engineering Geology",
+"Concrele Technology And RCC",
+" Mathematical Engineering 3",
+" Strength of Amterials ",
+"Transportation Engineering"
+],
+2:[
+"Building Planning Designing And CAD",
+" Structural Analysis",
+" Hydrology and water resource Engineering",
+"Surveying",
+" Environmental Studies"
+]
+},
+
+3:{
+1:[
+"Design of RCC and Prestress Concrete Structures",
+" Surveying and Geomatics",
+ "Numerical Methods And Computer Programming",
+" Proffessinal Elective",
+" Optional Elective"
+],
+2:[
+"design of steel structures",
+"environmenttal engineering",
+ "fluid mechanics",
+"optional elective",
+" professinal elctive"
+]
+},
+
+4:{
+1:[
+"Environmental Engineering 2",
+"Geotechnical Engineering 2",
+" Structural Analysis 2",
+ "Hydralics Engineering",
+" Professional Elective 3"
+],
+2:[
+"Dam engineeing",
+ "environmental enngineering - 2",
+" project planning and management",
+ "water resources enginnering - 2"
+]
+}
+
+},
+
+
+ee: {
+
+1:{
+1:[
+"Engineering Mathematics I",
+"Engineering Physics",
+"Computer Programming",
+"Mechnical Engineering"
+],
+2:[
+"Engineering Mathematics II",
+"Engineering Chemistry",
+"Engineering Graphics",
+"Engineering Electrical"
+]
+},
+
+2:{
+1:[
+"Mathematical Engineering 3",
+" Electric circuits Analysis",
+" Engineering Machine 1",
+ "Enargy resorces And Generation",
+  "Electronic deives And circuits"
+],
+2:[
+"evnironmental studies",
+" analog and digital circuits",
+"electromagnetic fields",
+" power system 1",
+ "signal and system",
+  "electrical measurements and instrumentation"
+]
+},
+
+3:{
+1:[
+"control system",
+"electrical machines - 2",
+" microprocessor and microcontroller",
+ "optional elective",
+"professional elective"
+],
+2:[
+"power system - 2",
+" computer aided electrical machine dessign ",
+"power electronics ",
+"optional elective",
+"professional elective"
+]
+},
+
+4:{
+1:[
+"electrical energy distribution and utilization",
+" digital signal processing",
+" entreproneurship and project management",
+"professional elective - 3",
+"professional elective -4"
+],
+2:[
+"electrical energy distribution and utilization",
+" digital signal processing",
+ "entreproneurship and project management",
+  "professional elective - 3",
+"professional elective -4"
+]
+}
+
+}
+};
+
+
+/* FUNCTIONS */
+
+function selectBranch(branch){
+
+selectedBranch=branch
+
+hideAll()
+
+document.getElementById("yearSection").style.display="block"
+
+}
+
+
+function selectYear(year){
+
+selectedYear=year
+
+hideAll()
+
+document.getElementById("semesterSection").style.display="block"
+
+let sem1=(year*2)-1
+let sem2=(year*2)
+
+document.getElementById("semesterButtons").innerHTML=`
+
+<button class="btn" onclick="showSubjects(${sem1})">
+Semester ${sem1}
+</button>
+
+<button class="btn" onclick="showSubjects(${sem2})">
+Semester ${sem2}
+</button>
+
+`
+
+}
+
+
+function showSubjects(semester){
+
+hideAll()
+
+document.getElementById("subjectSection").style.display="block"
+
+let semIndex=(semester%2==0)?2:1
+
+let subjects=syllabus[selectedBranch][selectedYear][semIndex]
+
+document.getElementById("title").innerHTML=
+branchNames[selectedBranch]+" | Year "+selectedYear+" | Semester "+semester
+
+let table=""
+
+subjects.forEach((sub,i)=>{
+
+table+=`
+<tr>
+<td>${i+1}</td>
+<td>${sub}</td>
+</tr>
+`
+
+})
+
+document.getElementById("subjectTable").innerHTML=table
+
+}
+
+
+function hideAll(){
+
+document.getElementById("branchSection").style.display="none"
+document.getElementById("yearSection").style.display="none"
+document.getElementById("semesterSection").style.display="none"
+document.getElementById("subjectSection").style.display="none"
+
+}
+
+
+function goBack(section){
+
+hideAll()
+
+document.getElementById(section).style.display="block"
+
+}
+
+</script>
+
+</body>
+</html>

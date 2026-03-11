@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>All Department Syllabus | SGBAU</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* GLOBAL */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#020617,#0f172a,#020617);
+color:white;
+}
+
+
+/* INTRO SCREEN */
+
+#intro{
+position:fixed;
+width:100%;
+height:100vh;
+background:black;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:999;
+animation:hideIntro 2s forwards;
+}
+
+#intro h1{
+font-size:42px;
+color:#00ffff;
+animation:zoom 1s infinite alternate;
+}
+
+@keyframes zoom{
+from{transform:scale(1)}
+to{transform:scale(1.1)}
+}
+
+@keyframes hideIntro{
+0%{opacity:1}
+90%{opacity:1}
+100%{opacity:0;visibility:hidden}
+}
+
+
+/* HEADER */
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 40px;
+background:#020617;
+box-shadow:0 0 20px #00ffff;
+position:sticky;
+top:0;
+}
+
+.logo{
+font-size:24px;
+font-weight:bold;
+color:#00ffff;
+}
+
+nav a{
+color:white;
+margin-left:20px;
+text-decoration:none;
+font-weight:600;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#00ffff;
+}
+
+
+/* HERO */
+
+.hero{
+text-align:center;
+padding:100px 20px;
+background:linear-gradient(135deg,#020617,#0ea5e9,#020617);
+}
+
+.hero h1{
+font-size:50px;
+color:#00ffff;
+margin-bottom:20px;
+}
+
+.hero p{
+max-width:800px;
+margin:auto;
+font-size:18px;
+line-height:1.6;
+}
+
+.main-btn{
+margin-top:30px;
+padding:15px 35px;
+font-size:18px;
+border:none;
+border-radius:30px;
+background:linear-gradient(45deg,#00ffff,#0ea5e9);
+color:black;
+cursor:pointer;
+font-weight:bold;
+transition:0.3s;
+}
+
+.main-btn:hover{
+transform:scale(1.1);
+}
+
+
+/* UNIVERSITY */
+
+.university{
+padding:60px 20px;
+text-align:center;
+background:#020617;
+}
+
+.university h2{
+font-size:34px;
+color:#00ffff;
+margin-bottom:20px;
+}
+
+.university p{
+max-width:800px;
+margin:auto;
+font-size:18px;
+line-height:1.6;
+}
+
+
+/* DEPARTMENTS */
+
+.departments{
+padding:60px 20px;
+text-align:center;
+}
+
+.departments h2{
+font-size:36px;
+margin-bottom:40px;
+color:#00ffff;
+}
+
+.dept-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+padding:20px;
+}
+
+
+/* DEPARTMENT CARDS */
+
+.dept-card{
+padding:30px;
+border-radius:15px;
+cursor:pointer;
+transition:0.3s;
+color:white;
+font-weight:bold;
+}
+
+.dept-card:hover{
+transform:translateY(-10px) scale(1.05);
+box-shadow:0 0 25px white;
+}
+
+/* DIFFERENT COLORS */
+
+.engineering{background:linear-gradient(45deg,#ff006e,#ffbe0b);}
+.pharmacy{background:linear-gradient(45deg,#8338ec,#3a86ff);}
+.agriculture{background:linear-gradient(45deg,#06d6a0,#118ab2);}
+.mba{background:linear-gradient(45deg,#fb5607,#ff006e);}
+.mca{background:linear-gradient(45deg,#3a86ff,#00ffff);}
+.architecture{background:linear-gradient(45deg,#ffbe0b,#fb5607);}
+.bsc{background:linear-gradient(45deg,#06d6a0,#8338ec);}
+.bca{background:linear-gradient(45deg,#00ffff,#3a86ff);}
+
+.dept-card h3{
+font-size:26px;
+margin-bottom:10px;
+}
+
+.dept-card p{
+font-size:16px;
+}
+
+
+/* WHY SECTION */
+
+.why{
+padding:60px 20px;
+text-align:center;
+background:#020617;
+}
+
+.why h2{
+font-size:34px;
+color:#00ffff;
+margin-bottom:30px;
+}
+
+.why-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+}
+
+.why-box{
+background:#0f172a;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px #00ffff;
+font-weight:bold;
+}
+
+
+/* FOOTER */
+
+footer{
+text-align:center;
+padding:30px;
+background:black;
+margin-top:40px;
+}
+
+footer h3{
+color:#00ffff;
+margin-bottom:10px;
+}
+
+footer p{
+margin-top:5px;
+}
+
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:32px;
+}
+
+header{
+flex-direction:column;
+}
+
+nav{
+margin-top:10px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<!-- Intro -->
+
+<div id="intro">
+<h1>ALL DEPARTMENT SYLLABUS</h1>
+</div>
+
+
+<!-- Header -->
+
+<header>
+
+<div class="logo">
+📚 All Department Syllabus
+</div>
+
+<nav>
+
+<a href="index.html">Home</a>
+<a href="#departments">Departments</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+
+</nav>
+
+</header>
+
+
+<!-- Hero -->
+
+<section class="hero">
+
+<h1>All Department Syllabus Hub 🎓</h1>
+
+<p>
+
+Discover the complete academic ecosystem designed exclusively for students of Sant Gadge Baba Amravati University.  
+
+Access syllabus, notes, books, video lectures, previous year question papers, and study materials for Engineering, Pharmacy, Agriculture, MBA, MCA, Architecture, BSc, and BCA.  
+
+Empowering students with fast, reliable, and organized academic resources.
+
+</p>
+
+<button onclick="document.getElementById('departments').scrollIntoView()" class="main-btn">
+Explore Departments
+</button>
+
+</section>
+
+
+<!-- University -->
+
+<section class="university">
+
+<h2>Sant Gadge Baba Amravati University (SGBAU)</h2>
+
+<p>
+
+This platform provides centralized academic resources for SGBAU students.  
+
+Access official syllabus, study notes, learning videos, and academic tools designed to enhance student success, productivity, and learning experience.
+
+</p>
+
+</section>
+
+
+<!-- Departments -->
+
+<section id="departments" class="departments">
+
+<h2>Select Your Department</h2>
+
+<div class="dept-container">
+
+<div class="dept-card engineering" onclick="location.href='departments/engineering.html'">
+<h3>Engineering</h3>
+<p>All engineering branches, syllabus, notes & resources</p>
+</div>
+
+<div class="dept-card pharmacy" onclick="location.href='departments/pharmacy.html'">
+<h3>Pharmacy</h3>
+<p>B.Pharm & M.Pharm syllabus and study material</p>
+</div>
+
+<div class="dept-card agriculture" onclick="location.href='departments/agriculture.html'">
+<h3>Agriculture</h3>
+<p>BSc & MSc Agriculture syllabus & notes</p>
+</div>
+
+<div class="dept-card mba" onclick="location.href='departments/mba.html'">
+<h3>MBA</h3>
+<p>Marketing, Finance, HR syllabus</p>
+</div>
+
+<div class="dept-card mca" onclick="location.href='departments/mca.html'">
+<h3>MCA</h3>
+<p>Full MCA syllabus and resources</p>
+</div>
+
+<div class="dept-card architecture" onclick="location.href='departments/architecture.html'">
+<h3>Architecture</h3>
+<p>B.Arch syllabus and materials</p>
+</div>
+
+<div class="dept-card bsc" onclick="location.href='departments/bsc.html'">
+<h3>BSc</h3>
+<p>Science syllabus and resources</p>
+</div>
+
+<div class="dept-card bca" onclick="location.href='departments/bca.html'">
+<h3>BCA</h3>
+<p>Computer application syllabus</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- Why -->
+
+<section class="why">
+
+<h2>Platform Features 🚀</h2>
+
+<div class="why-container">
+
+<div class="why-box">✔ Official syllabus</div>
+
+<div class="why-box">✔ Notes & Books</div>
+
+<div class="why-box">✔ Video lectures</div>
+
+<div class="why-box">✔ Mobile friendly</div>
+
+<div class="why-box">✔ Fast & Secure</div>
+
+<div class="why-box">✔ Free forever</div>
+
+</div>
+
+</section>
+
+
+<!-- Footer -->
+
+<footer>
+
+<h3>All Department Syllabus</h3>
+
+<p>Made with ❤️ for SGBAU Students</p>
+
+<p>© 2026 Developed by Dnyanesh Sontakke</p>
+
+</footer>
+
+
+</body>
+</html>

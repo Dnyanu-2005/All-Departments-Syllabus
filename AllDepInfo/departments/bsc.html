@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Architecture Department | Syllabus</title>
+
+<style>
+
+body{
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,#020617,#0f172a,#020617);
+color:white;
+margin:0;
+}
+
+.header{
+text-align:center;
+padding:25px;
+font-size:34px;
+font-weight:bold;
+background:linear-gradient(90deg,#020617,#0f172a,#020617);
+color:#00ffff;
+box-shadow:0 0 20px #00ffff;
+}
+
+.step-container{
+text-align:center;
+padding:30px;
+}
+
+.btn{
+padding:14px 22px;
+margin:10px;
+border:none;
+border-radius:10px;
+background:linear-gradient(45deg,#0ea5e9,#00ffff);
+color:black;
+cursor:pointer;
+font-size:16px;
+font-weight:bold;
+box-shadow:0 0 10px #00ffff;
+}
+
+.btn:hover{
+transform:scale(1.05);
+}
+
+.back-btn{
+background:linear-gradient(45deg,#ef4444,#f97316);
+color:white;
+}
+
+.section{
+display:none;
+}
+
+.card{
+background:linear-gradient(135deg,#1e293b,#0f172a);
+padding:25px;
+border-radius:12px;
+margin-top:20px;
+box-shadow:0 0 15px #00ffff;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th,td{
+padding:14px;
+border:1px solid #00ffff;
+}
+
+th{
+color:#00ffff;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+Architecture Department Syllabus
+</div>
+
+
+<!-- YEAR SECTION -->
+
+<div id="yearSection" class="step-container">
+
+<h2>Select Year</h2>
+
+<button class="btn" onclick="selectYear(1)">First Year</button>
+<button class="btn" onclick="selectYear(2)">Second Year</button>
+<button class="btn" onclick="selectYear(3)">Third Year</button>
+<button class="btn" onclick="selectYear(4)">Fourth Year</button>
+<button class="btn" onclick="selectYear(5)">Fifth Year</button>
+
+</div>
+
+
+<!-- SEMESTER SECTION -->
+
+<div id="semesterSection" class="step-container section">
+
+<h2>Select Semester</h2>
+
+<div id="semesterButtons"></div>
+
+<br>
+
+<button class="btn back-btn" onclick="goBack('yearSection')">
+Back
+</button>
+
+</div>
+
+
+<!-- SUBJECT SECTION -->
+
+<div id="subjectSection" class="step-container section">
+
+<h2 id="title"></h2>
+
+<div class="card">
+
+<table>
+
+<thead>
+<tr>
+<th>No</th>
+<th>Subject Name</th>
+</tr>
+</thead>
+
+<tbody id="subjectTable"></tbody>
+
+</table>
+
+</div>
+
+<br>
+
+<button class="btn back-btn" onclick="goBack('semesterSection')">
+Back
+</button>
+
+</div>
+
+
+<script>
+
+let selectedYear=""
+
+/* SYLLABUS DATA */
+
+const syllabus={
+
+1:{
+1:[
+"Architectural Design I",
+"Building Materials I",
+"Architectural Graphics",
+"History of Architecture I",
+"Workshop Practice"
+],
+2:[
+"Architectural Design II",
+"Building Materials II",
+"Structural Mechanics I",
+"History of Architecture II",
+"Computer Applications"
+]
+},
+
+2:{
+1:[
+"Architectural Design III",
+"Building Construction I",
+"Structural Mechanics II",
+"Climatology",
+"Theory of Structures"
+],
+2:[
+"Architectural Design IV",
+"Building Construction II",
+"Surveying",
+"Building Services I",
+"Environmental Studies"
+]
+},
+
+3:{
+1:[
+"Architectural Design V",
+"Building Services II",
+"Structural Design I",
+"Landscape Architecture",
+"Urban Planning"
+],
+2:[
+"Architectural Design VI",
+"Structural Design II",
+"Building Economics",
+"Interior Design",
+"Elective I"
+]
+},
+
+4:{
+1:[
+"Architectural Design VII",
+"Professional Practice I",
+"Urban Design",
+"Housing",
+"Elective II"
+],
+2:[
+"Architectural Design VIII",
+"Professional Practice II",
+"Sustainable Architecture",
+"Project Management",
+"Elective III"
+]
+},
+
+5:{
+1:[
+"Architectural Thesis I",
+"Research Methodology",
+"Advanced Construction",
+"Elective IV"
+],
+2:[
+"Architectural Thesis II",
+"Professional Training",
+"Project Documentation",
+"Elective V"
+]
+}
+
+}
+
+
+/* FUNCTIONS */
+
+function selectYear(year){
+
+selectedYear=year
+
+hideAll()
+
+document.getElementById("semesterSection").style.display="block"
+
+let sem1=(year*2)-1
+let sem2=(year*2)
+
+document.getElementById("semesterButtons").innerHTML=`
+
+<button class="btn" onclick="showSubjects(${sem1})">
+Semester ${sem1}
+</button>
+
+<button class="btn" onclick="showSubjects(${sem2})">
+Semester ${sem2}
+</button>
+
+`
+
+}
+
+
+function showSubjects(semester){
+
+hideAll()
+
+document.getElementById("subjectSection").style.display="block"
+
+let semIndex=(semester%2==0)?2:1
+
+let subjects=syllabus[selectedYear][semIndex]
+
+document.getElementById("title").innerHTML=
+"Architecture | Year "+selectedYear+" | Semester "+semester
+
+let table=""
+
+subjects.forEach((sub,i)=>{
+
+table+=`
+<tr>
+<td>${i+1}</td>
+<td>${sub}</td>
+</tr>
+`
+
+})
+
+document.getElementById("subjectTable").innerHTML=table
+
+}
+
+
+function hideAll(){
+
+document.getElementById("yearSection").style.display="none"
+document.getElementById("semesterSection").style.display="none"
+document.getElementById("subjectSection").style.display="none"
+
+}
+
+
+function goBack(section){
+
+hideAll()
+
+document.getElementById(section).style.display="block"
+
+}
+
+</script>
+
+</body>
+</html>

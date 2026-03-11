@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MCA Department | All Department Syllabus</title>
+
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+
+body{
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,#020617,#0f172a,#020617);
+color:white;
+margin:0;
+}
+
+/* HEADER */
+
+.header{
+text-align:center;
+padding:25px;
+font-size:34px;
+font-weight:bold;
+color:#00ffff;
+box-shadow:0 0 20px #00ffff;
+}
+
+/* CONTAINER */
+
+.step-container{
+text-align:center;
+padding:30px;
+}
+
+/* BUTTON */
+
+.btn{
+padding:14px 25px;
+margin:10px;
+border:none;
+border-radius:10px;
+background:linear-gradient(45deg,#06b6d4,#00ffff);
+color:black;
+cursor:pointer;
+font-size:16px;
+font-weight:bold;
+transition:0.3s;
+box-shadow:0 0 10px #00ffff;
+}
+
+.btn:hover{
+transform:scale(1.08);
+box-shadow:0 0 20px #00ffff;
+}
+
+/* BACK BUTTON */
+
+.back-btn{
+background:linear-gradient(45deg,#ef4444,#f97316);
+color:white;
+}
+
+/* SECTION */
+
+.section{
+display:none;
+animation:fade 0.4s ease;
+}
+
+@keyframes fade{
+from{opacity:0; transform:translateY(10px)}
+to{opacity:1; transform:translateY(0)}
+}
+
+/* CARD */
+
+.card{
+background:#0f172a;
+padding:20px;
+border-radius:12px;
+box-shadow:0 0 15px #00ffff;
+}
+
+/* TABLE */
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th,td{
+padding:14px;
+border:1px solid #00ffff;
+text-align:left;
+}
+
+th{
+color:#00ffff;
+}
+
+tr:hover{
+background:#00ffff;
+color:black;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.btn{
+width:90%;
+}
+
+.header{
+font-size:24px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+MCA Department Syllabus
+</div>
+
+<!-- STEP 1 YEAR -->
+
+<div id="yearSection" class="step-container">
+
+<h2>Select Year</h2>
+
+<button class="btn" onclick="selectYear(1)">
+First Year
+</button>
+
+<button class="btn" onclick="selectYear(2)">
+Second Year
+</button>
+
+<button class="btn" onclick="selectYear(3)">
+Third Year
+</button>
+
+</div>
+
+<!-- STEP 2 SEMESTER -->
+
+<div id="semesterSection" class="step-container section">
+
+<h2>Select Semester</h2>
+
+<div id="semesterButtons"></div>
+
+<br>
+
+<button class="btn back-btn" onclick="goBack('yearSection')">
+Back
+</button>
+
+</div>
+
+<!-- STEP 3 SUBJECT -->
+
+<div id="subjectSection" class="step-container section">
+
+<h2 id="title"></h2>
+
+<div class="card">
+
+<table>
+
+<thead>
+<tr>
+<th>No</th>
+<th>Subject Name</th>
+</tr>
+</thead>
+
+<tbody id="subjectTable"></tbody>
+
+</table>
+
+</div>
+
+<br>
+
+<button class="btn back-btn" onclick="goBack('semesterSection')">
+Back
+</button>
+
+</div>
+
+<script>
+
+let selectedYear="";
+let selectedSemester="";
+
+/* SYLLABUS DATA */
+
+const syllabus={
+
+1:{ // FIRST YEAR
+
+1:[
+    "Computer Oraganization",
+	"problrm Solving Using C++",
+   "Computer oriented Statistical Methods",,
+	"principles Of Management",
+	"Communication Skills"
+],
+
+2:[
+"Data Structure And Algorithms",
+	"Object oriented Programming",
+	"System Analysis And Design",
+	"Data Communication",
+	"Business System"
+]
+
+},
+
+2:{ // SECOND YEAR
+
+3:[
+	"Operating Systems",
+	"Files Structure And data processing",
+"Java programming",	
+"Computer Networks",
+	"Computer Orinted Optimization Techniques"
+],
+
+4:[
+	"Data Base Management Systems",
+	"Client Server Computing",
+	"Multimedia Technologies",
+	"Electronic Commerce",
+	"Elective 1"
+]
+
+},
+
+3:{ // THIRD YEAR
+
+5:[
+"Artificial intelligence",
+	"Software project Management",
+    	"System Administration And Security",
+	"Management Information System"
+],
+
+6:[
+"project and Dissertation"
+]
+
+}
+
+};
+
+/* FUNCTIONS */
+
+function selectYear(year){
+
+selectedYear=year;
+
+hideAll();
+
+document.getElementById("semesterSection").style.display="block";
+
+let semDiv=document.getElementById("semesterButtons");
+
+semDiv.innerHTML="";
+
+let semesters=Object.keys(syllabus[year]);
+
+semesters.forEach(sem=>{
+
+semDiv.innerHTML+=`
+<button class="btn" onclick="selectSemester(${sem})">
+Semester ${sem}
+</button>
+`;
+
+});
+
+}
+
+function selectSemester(sem){
+
+selectedSemester=sem;
+
+hideAll();
+
+showSubjects();
+
+}
+
+function showSubjects(){
+
+document.getElementById("subjectSection").style.display="block";
+
+let table=document.getElementById("subjectTable");
+
+let title=document.getElementById("title");
+
+title.innerHTML=
+"MCA | Year "+selectedYear+
+" | Semester "+selectedSemester;
+
+table.innerHTML="";
+
+let subjects=
+syllabus[selectedYear][selectedSemester];
+
+subjects.forEach((sub,index)=>{
+
+table.innerHTML+=`
+<tr>
+<td>${index+1}</td>
+<td>${sub}</td>
+</tr>
+`;
+
+});
+
+}
+
+function hideAll(){
+
+document.getElementById("yearSection").style.display="none";
+document.getElementById("semesterSection").style.display="none";
+document.getElementById("subjectSection").style.display="none";
+
+}
+
+function goBack(section){
+
+hideAll();
+
+document.getElementById(section).style.display="block";
+
+}
+
+</script>
+
+</body>
+</html>

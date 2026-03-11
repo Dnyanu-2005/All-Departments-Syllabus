@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MBA Department | All Department Syllabus</title>
+
+<style>
+
+body{
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,#020617,#0f172a,#020617);
+color:white;
+margin:0;
+}
+
+/* HEADER */
+
+.header{
+text-align:center;
+padding:25px;
+font-size:34px;
+font-weight:bold;
+color:#00ffff;
+box-shadow:0 0 20px #00ffff;
+letter-spacing:2px;
+}
+
+/* CONTAINER */
+
+.step-container{
+text-align:center;
+padding:30px;
+}
+
+/* BUTTON */
+
+.btn{
+padding:14px 25px;
+margin:10px;
+border:none;
+border-radius:10px;
+background:linear-gradient(45deg,#06b6d4,#00ffff);
+color:black;
+cursor:pointer;
+font-size:16px;
+font-weight:bold;
+transition:0.3s;
+box-shadow:0 0 10px #00ffff;
+}
+
+.btn:hover{
+transform:scale(1.08);
+box-shadow:0 0 20px #00ffff;
+}
+
+/* BACK BUTTON */
+
+.back-btn{
+background:linear-gradient(45deg,#ef4444,#f97316);
+color:white;
+}
+
+/* SECTION */
+
+.section{
+display:none;
+animation:fade 0.4s ease;
+}
+
+@keyframes fade{
+from{opacity:0; transform:translateY(10px)}
+to{opacity:1; transform:translateY(0)}
+}
+
+/* CARD */
+
+.card{
+background:#0f172a;
+padding:20px;
+border-radius:12px;
+box-shadow:0 0 15px #00ffff;
+}
+
+/* TABLE */
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th,td{
+padding:14px;
+border:1px solid #00ffff;
+text-align:left;
+}
+
+th{
+color:#00ffff;
+}
+
+tr:hover{
+background:#00ffff;
+color:black;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.btn{
+width:90%;
+}
+
+.header{
+font-size:24px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+MBA Department Syllabus
+</div>
+
+<!-- STEP 1 SPECIALIZATION -->
+
+<div id="specSection" class="step-container">
+
+<h2>Select Specialization</h2>
+
+<button class="btn" onclick="selectSpec('marketing')">
+Marketing
+</button>
+
+<button class="btn" onclick="selectSpec('finance')">
+Finance
+</button>
+
+<button class="btn" onclick="selectSpec('hr')">
+Human Resources
+</button>
+
+</div>
+
+<!-- STEP 2 SEMESTER -->
+
+<div id="semSection" class="step-container section">
+
+<h2>Select Semester</h2>
+
+<button class="btn" onclick="selectSem(1)">Semester 1</button>
+
+<button class="btn" onclick="selectSem(2)">Semester 2</button>
+
+<button class="btn" onclick="selectSem(3)">Semester 3</button>
+
+<button class="btn" onclick="selectSem(4)">Semester 4</button>
+
+<br><br>
+
+<button class="btn back-btn" onclick="goBack('specSection')">
+Back
+</button>
+
+</div>
+
+<!-- STEP 3 SUBJECT -->
+
+<div id="subjectSection" class="step-container section">
+
+<h2 id="title"></h2>
+
+<div class="card">
+
+<table>
+
+<thead>
+<tr>
+<th>No</th>
+<th>Subject Name</th>
+</tr>
+</thead>
+
+<tbody id="subjectTable"></tbody>
+
+</table>
+
+</div>
+
+<br>
+
+<button class="btn back-btn" onclick="goBack('semSection')">
+Back
+</button>
+
+</div>
+
+<script>
+
+let selectedSpec="";
+let selectedSem="";
+
+/* SPECIALIZATION NAMES */
+
+const specNames={
+
+marketing:"MBA Marketing",
+
+finance:"MBA Finance",
+
+hr:"MBA Human Resources"
+
+};
+
+/* SYLLABUS DATA */
+
+const syllabus={
+
+marketing:{
+
+1:[
+"Principles and Practice of Management",
+"Managerial Skills Development",
+"Managerial Economics",
+"Accounting for Managers",
+"Organizational Behaviour",
+"Business Ethics",
+"Management Information System",
+"Quantitative Methods"
+],
+
+2:[
+"Business Environment",
+"Research Methodology",
+"Management Science",
+"Human Resource Management",
+"Financial Management",
+"Marketing Management",
+"Production and Operations Management",
+"Logistics Management"
+],
+
+3:[
+"Business Law", "International Marketing Strategy", "Sales and Distribution Management", "Consumer Behaviour", "Advertising Management", "Brand Management", "Agro Business Management"
+],
+
+4:[
+"Strategic Management", "Sales Promotion Management", "Marketing of Services", "Marketing for Non-profit Organisations and Social Services", "Retail Marketing", "Rural Marketing", "International Marketing Environment"
+]
+
+},
+
+finance:{
+
+1:[
+"Princeples and Practical Of management", "Managerial Skills Development", "Managerial Economics", "Accounting For Managers", "Organizational Behaviour And Effectivenes", "Business Ethics", "Management Information System", "Quantitative Methods"
+],
+
+2:[
+"Business Environment", "Reasearch methodology", "Management Science", "Human Resource Management", "Finacial Management", "Marketing Management", "Production And Operations Management", "Logistic Management"
+],
+
+3:[
+"Business Law", "Indian Financial Systems", "Banking System", "working capital Management", "Indernational Financial Management", "Investment Science", "Risk Management"
+],
+
+4:[
+"Strategic Management", "Financial Decision Analysis", "Security Analysis And Portfolio Management", "Financial Derivatives", "Management Of Financial Services", "Foreign Exchanges Market", "Insurance Management"
+]
+
+},
+
+hr:{
+
+1:[
+"Princeples and Practical Of management", "Managerial Skills Development", "Managerial Economics", "Accounting For Managers", "Organizational Behaviour And Effectivenes", "Business Ethics", "Management Information System", "Quantitative Methods"
+],
+
+2:[
+"Business Environment", "Reasearch methodology", "Management Science", "Human Resource Management", "Finacial Management", "Marketing Management", "Production And Operations Management", "Logistic Management"
+],
+
+3:[
+"Business Law", "Human Relations And Legal Framework", "Management Of Industrial Relations", "compensation Management", "Human Relations Development", "Management of Training And Development", "Performance Management"
+],
+
+4:[
+"Strategic Management", "Human Behaviour At Work Place", "Organizational Development And Intervention Strategies", "Management Of Group Process", "Corporate Leadership Management", "Knowledge Management", "International HRM"
+]
+
+}
+
+};
+
+/* SELECT SPECIALIZATION */
+
+function selectSpec(spec){
+
+selectedSpec=spec;
+
+hideAll();
+
+document.getElementById("semSection").style.display="block";
+
+}
+
+/* SELECT SEMESTER */
+
+function selectSem(sem){
+
+selectedSem=sem;
+
+hideAll();
+
+showSubjects();
+
+}
+
+/* SHOW SUBJECTS */
+
+function showSubjects(){
+
+document.getElementById("subjectSection").style.display="block";
+
+let table=document.getElementById("subjectTable");
+
+let title=document.getElementById("title");
+
+title.innerHTML=
+specNames[selectedSpec]+" | Semester "+selectedSem;
+
+table.innerHTML="";
+
+let subjects=
+syllabus[selectedSpec][selectedSem];
+
+subjects.forEach((sub,index)=>{
+
+table.innerHTML+=`
+<tr>
+<td>${index+1}</td>
+<td>${sub}</td>
+</tr>
+`;
+
+});
+
+}
+
+/* HIDE ALL */
+
+function hideAll(){
+
+document.getElementById("specSection").style.display="none";
+
+document.getElementById("semSection").style.display="none";
+
+document.getElementById("subjectSection").style.display="none";
+
+}
+
+/* GO BACK */
+
+function goBack(section){
+
+hideAll();
+
+document.getElementById(section).style.display="block";
+
+}
+
+</script>
+
+</body>
+</html>

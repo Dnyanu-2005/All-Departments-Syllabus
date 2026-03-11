@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Agriculture Department | All Department Syllabus</title>
+
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+
+body{
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,#020617,#0f172a,#020617);
+color:white;
+margin:0;
+}
+
+.header{
+text-align:center;
+padding:25px;
+font-size:34px;
+font-weight:bold;
+color:#00ffff;
+box-shadow:0 0 20px #00ffff;
+}
+
+.step-container{
+text-align:center;
+padding:30px;
+}
+
+.btn{
+padding:14px 22px;
+margin:10px;
+border:none;
+border-radius:10px;
+background:linear-gradient(45deg,#22c55e,#00ffff);
+color:black;
+cursor:pointer;
+font-size:16px;
+font-weight:bold;
+}
+
+.section{
+display:none;
+}
+
+.card{
+background:#0f172a;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px #00ffff;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th,td{
+padding:12px;
+border:1px solid #00ffff;
+}
+
+th{
+color:#00ffff;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+Agriculture Department Syllabus
+</div>
+
+<!-- STEP 1 -->
+
+<div id="courseSection" class="step-container">
+
+<h2>Select Course</h2>
+
+<button class="btn" onclick="selectCourse('bscag')">
+B.Sc Agriculture
+</button>
+
+<button class="btn" onclick="selectCourse('mscag')">
+M.Sc Agriculture
+</button>
+
+</div>
+
+<!-- STEP 2 -->
+
+<div id="yearSection" class="step-container section">
+
+<h2>Select Year</h2>
+
+<button class="btn" onclick="selectYear(1)">First Year</button>
+<button class="btn" onclick="selectYear(2)">Second Year</button>
+<button class="btn" onclick="selectYear(3)">Third Year</button>
+<button class="btn" onclick="selectYear(4)">Fourth Year</button>
+
+<br><br>
+
+<button class="btn" onclick="goBack('courseSection')">
+Back
+</button>
+
+</div>
+
+<!-- STEP 3 -->
+<div id="semesterSection" class="step-container section">
+
+<h2>Select Semester</h2>
+
+<div id="semesterButtons"></div>
+
+<br><br>
+
+<button class="btn" onclick="goBack('yearSection')">
+Back
+</button>
+
+</div>
+<!-- STEP 4 -->
+
+<div id="subjectSection" class="step-container section">
+
+<h2 id="title"></h2>
+
+<div class="card">
+
+<table>
+
+<thead>
+<tr>
+<th>No</th>
+<th>Subject Name</th>
+</tr>
+</thead>
+
+<tbody id="subjectTable"></tbody>
+
+</table>
+
+</div>
+
+<br>
+
+<button class="btn" onclick="goBack('semesterSection')">
+Back
+</button>
+
+</div>
+
+<!-- <script>
+
+let selectedCourse="";
+let selectedYear="";
+
+const courseNames={
+bscag:"B.Sc Agriculture",
+mscag:"M.Sc Agriculture"
+};
+
+const syllabus={
+
+bscag:{
+
+1:{
+1:[
+	"Agro 111",
+	"Pathology 111",
+	"Horticulture 111",
+	"Human Values Home 111",
+	"Special Area Of Conservation 111",
+	"BIOLOGI 111",
+	"Mathematics 111",
+"	Agriculture Engineering 111",
+	"Agro 112",
+	"Agriculture Horitage Credits 111",
+	"Agriculture Economics",
+	"Human Horticulture Mission 101",
+	"Ento 111",
+"Extention 111",
+	"Genetics And plant Breeting"
+],
+2:[
+	"Animal Husbandry Data Science",
+	"Ethiopic 112",
+	"Agro 123",
+	"Botany 121",
+"Entomology 121",
+"Extension 121",
+	"Genetics And Plant Breeding 121",
+	"Pathology 121",
+	"FRSP 121",
+	"Extention 123",
+	"Ednt 121",
+	"Agriculture Engineering 121"
+]
+},
+
+2:{
+1:[
+	"Agro 234",
+	"Agro 235"	,
+    "Bio-Camp 231",
+	"Agriculture Engineering 232",
+	"Entomology 232",
+	"Genetics And Plant Breeding 232",
+	"Horticulture 232",
+	"Pathology 232",
+	"Quadratic Extra 232",
+	"Computer 232",
+	"Environmental Studies And Disaster Management"
+],
+2:[
+"Agro 246",
+	"Agro 247",
+	"Agro 248",
+	"Attention Deficit / Hyperactivity Disorder 242",
+	"Economic 242",
+	"Agriculture Engineering 243",
+	"Into 243",
+	"Genetics And Plant Breeding 243",
+	"Horticulture 243",
+"	SHAT 242",
+    "BOT 242",
+	"Extension 244",
+	"Genetics And Plant Breeding 244",
+    "BATH 242",
+	"Ednt 242"
+]
+},
+
+3:{
+1:[
+	"Agro 359",
+	"Aigs 353",
+	"Bot 353",
+	"Econ 353",
+	"Ento 354",
+    "Genetics And Plant Breeding 355",
+	"Horticulture 354",
+	"SHAP 353",
+	"Extantion 355",
+	"Ele Agro 351",
+	"Electro-SHT 351",
+	"Electro-Horticulcure",
+	"Pat 354"
+],
+2:[
+	"Agro 3611",
+	"Agro 3612",
+	"AHDS 364",
+	"Economic 365",
+	"Engineering 365",
+	"Ento 365",
+	"SHT 366",
+	"Horti 366",
+   " Path 366",
+	"Electro-Agm 361",
+	"Electro-Horticulcure 367",
+	"Electo-hordi 368",
+	"Electro-SHAC 364"
+]
+},
+
+4:{
+1:[
+ "Practical"
+],
+2:[
+    "Practical"
+]
+}
+
+},
+
+
+};
+
+function selectCourse(course){
+
+selectedCourse=course;
+
+hideAll();
+
+if(course==="mscag"){
+
+showMSCSubjects();
+
+}
+else{
+
+document.getElementById("yearSection").style.display="block";
+
+}
+
+}
+
+function showMSCSubjects(){
+
+document.getElementById("subjectSection").style.display="block";
+
+let table=document.getElementById("subjectTable");
+
+let title=document.getElementById("title");
+
+title.innerHTML="M.Sc Agriculture Subjects";
+
+table.innerHTML="";
+
+syllabus.mscag.forEach((sub,index)=>{
+
+table.innerHTML+=`
+<tr>
+<td>${index+1}</td>
+<td>${sub}</td>
+</tr>
+`;
+
+});
+
+}
+
+function selectYear(year){
+
+selectedYear=year;
+
+hideAll();
+
+document.getElementById("semesterSection").style.display="block";
+
+let semesterDiv=document.getElementById("semesterButtons");
+
+let sem1=(year*2)-1;
+let sem2=(year*2);
+
+semesterDiv.innerHTML=`
+<button class="btn" onclick="showSubjects(${sem1})">
+Semester ${sem1}
+</button>
+
+<button class="btn" onclick="showSubjects(${sem2})">
+Semester ${sem2}
+</button>
+`;
+
+}
+
+function selectYear(year){
+
+selectedYear=year;
+
+hideAll();
+
+document.getElementById("semesterSection").style.display="block";
+
+let semesterDiv=document.getElementById("semesterButtons");
+
+let sem1=(year*2)-1;
+let sem2=(year*2);
+
+semesterDiv.innerHTML=`
+<button class="btn" onclick="showSubjects(${sem1})">
+Semester ${sem1}
+</button>
+
+<button class="btn" onclick="showSubjects(${sem2})">
+Semester ${sem2}
+</button>
+`;
+
+}
+
+function hideAll(){
+
+document.getElementById("courseSection").style.display="none";
+document.getElementById("yearSection").style.display="none";
+document.getElementById("semesterSection").style.display="none";
+document.getElementById("subjectSection").style.display="none";
+
+}
+
+function goBack(section){
+
+hideAll();
+
+document.getElementById(section).style.display="block";
+
+}
+
+</script> -->
+
+
+<script>
+
+let selectedCourse="";
+let selectedYear="";
+
+const courseNames={
+bscag:"B.Sc Agriculture",
+mscag:"M.Sc Agriculture"
+};
+
+const syllabus={
+
+bscag:{
+
+1:{
+1:[
+"Agro 111", "Pathology 111", "Horticulture 111", "Human Values Home 111", "Special Area Of Conservation 111", "BIOLOGI 111", "Mathematics 111", "Agriculture Engineering 111", "Agro 112", "Agriculture Horitage Credits 111", "Agriculture Economics", "Human Horticulture Mission 101", "Ento 111", "Extention 111", "Genetics And Plant Breeding"
+],
+2:[
+"Animal Husbandry Data Science", "Ethiopic 112", "Agro 123", "Botany 121", "Economics 121", "Entomology 121", "Extension 121", "Genetics And Plant Breeding 121", "Pathology 121", "FRSP 121", "Extention 123", "Ednt 121", "Agriculture Engineering 121"
+]
+},
+
+2:{
+1:[
+"Agro 234", "Agro 235", "Bio-Camp 231", "Agriculture Engineering 232", "Entomology 232", "Genetics And Plant Breeding 232", "Horticulture 232", "Pathology 232", "Quadratic Extra 232", "Computer 232", "Environmental Studies And Disaster Management"
+],
+2:[
+"Agro 246", "Agro 247", "Agro 248", "Attention Deficit / Hyperactivity Disorder 242", "Economic 242", "Agriculture Engineering 243", "Into 243", "Genetics And Plant Breeding 243", "Horticulture 243", "SHAT 242", "BOT 242", "Extension 244", "Genetics And Plant Breeding 244", "BATH 242", "Ednt 242"
+]
+},
+
+3:{
+1:[
+"Agro 359", "Aigs 353", "Bot 353", "Econ 353", "Ento 354", "Genetics And Plant Breeding 355", "Horticulture 354", "SHAP 353", "Extantion 355", "Ele Agro 351", "Electo-Econ 354", "Electro-SHT 351", "Electro-Horticulcure", "Pat 354"
+],
+2:[
+"Agro 3611", "Agro 3612", "AHDS 364", "Economic 365", "Engineering 365", "Ento 365", "SHT 366", "Horti 366", "Path 366", "Electro-Agm 361", "Electro-Horticulcure 367", "Electo-hordi 368", "Electro-SHAC 364"
+]
+},
+
+4:{
+1:[
+"Practical Training"
+],
+2:[
+"Internship / Project"
+]
+}
+
+},
+
+mscag:[
+"Agronomy",
+"Horticulture",
+"Soil Science",
+"Plant Pathology",
+"Agricultural Economics",
+"Plant Breeding",
+"Agricultural Extension"
+]
+
+};
+
+
+
+// COURSE SELECT
+function selectCourse(course){
+
+selectedCourse=course;
+
+hideAll();
+
+if(course==="mscag"){
+
+showMSCSubjects();
+
+}
+else{
+
+document.getElementById("yearSection").style.display="block";
+
+}
+
+}
+
+
+
+// SHOW MSC SUBJECTS
+function showMSCSubjects(){
+
+document.getElementById("subjectSection").style.display="block";
+
+let table=document.getElementById("subjectTable");
+
+let title=document.getElementById("title");
+
+title.innerHTML="M.Sc Agriculture Subjects";
+
+table.innerHTML="";
+
+syllabus.mscag.forEach((sub,index)=>{
+
+table.innerHTML+=`
+<tr>
+<td>${index+1}</td>
+<td>${sub}</td>
+</tr>
+`;
+
+});
+
+}
+
+
+
+// YEAR SELECT → GENERATE SEMESTERS
+function selectYear(year){
+
+selectedYear=year;
+
+hideAll();
+
+document.getElementById("semesterSection").style.display="block";
+
+let semesterDiv=document.getElementById("semesterButtons");
+
+let sem1=(year*2)-1;
+let sem2=(year*2);
+
+semesterDiv.innerHTML=`
+<button class="btn" onclick="showSubjects(${sem1})">
+Semester ${sem1}
+</button>
+
+<button class="btn" onclick="showSubjects(${sem2})">
+Semester ${sem2}
+</button>
+`;
+
+}
+
+
+
+// SHOW SUBJECTS
+function showSubjects(semester){
+
+hideAll();
+
+document.getElementById("subjectSection").style.display="block";
+
+let table=document.getElementById("subjectTable");
+
+let title=document.getElementById("title");
+
+title.innerHTML=
+courseNames[selectedCourse]
++" | Year "+selectedYear+
+" | Semester "+semester;
+
+table.innerHTML="";
+
+let semIndex=(semester%2===0)?2:1;
+
+let subjects=
+syllabus[selectedCourse][selectedYear][semIndex];
+
+subjects.forEach((sub,index)=>{
+
+table.innerHTML+=`
+<tr>
+<td>${index+1}</td>
+<td>${sub}</td>
+</tr>
+`;
+
+});
+
+}
+
+
+
+// HIDE ALL SECTIONS
+function hideAll(){
+
+document.getElementById("courseSection").style.display="none";
+document.getElementById("yearSection").style.display="none";
+document.getElementById("semesterSection").style.display="none";
+document.getElementById("subjectSection").style.display="none";
+
+}
+
+
+
+// BACK BUTTON
+function goBack(section){
+
+hideAll();
+
+document.getElementById(section).style.display="block";
+
+}
+
+</script>
+
+</body>
+</html>
